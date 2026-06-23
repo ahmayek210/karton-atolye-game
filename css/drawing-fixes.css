@@ -1,0 +1,171 @@
+/* Karton Atölye — drawing and result-layout corrections */
+
+/* All projects now share a coherent 900 × 540 assembly space. */
+.project-svg,
+.finished-project-svg,
+.preview-project-svg,
+.level-art-project {
+  aspect-ratio: 5 / 3;
+}
+
+.project-svg .project-piece {
+  filter: drop-shadow(0 5px 4px rgba(45, 30, 18, .15));
+}
+
+.project-svg .piece-face {
+  paint-order: stroke fill;
+}
+
+/* Make the result object large enough without colliding with score/actions. */
+.final-project-wrap {
+  width: var(--result-width-desktop, min(86%, 690px));
+  height: auto;
+  aspect-ratio: 5 / 3;
+  bottom: var(--result-bottom-desktop, 168px);
+}
+
+.final-project-wrap .finished-project-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transform: translate(var(--result-art-x, 0), var(--result-art-y, 0)) scale(var(--result-scale, 1));
+  transform-origin: 50% 60%;
+}
+
+/* Animate local artwork instead of replacing the assembly transform on the
+   outer SVG group. This prevents tails, doors and arms from jumping away. */
+.final-project-wrap.cat-play .project-piece-cat-tail .piece-animation,
+.final-project-wrap.cat-play .project-piece-cat-frontLeg .piece-animation {
+  transform-box: fill-box;
+}
+
+.final-project-wrap.cat-play .project-piece-cat-tail .piece-animation {
+  animation: fixedTailWag .55s ease-in-out 2;
+  transform-origin: 12% 78%;
+}
+
+.final-project-wrap.cat-play .project-piece-cat-frontLeg .piece-animation {
+  animation: fixedPawTap .42s ease-in-out 2;
+  transform-origin: 50% 18%;
+}
+
+@keyframes fixedTailWag {
+  50% { transform: rotate(8deg); }
+}
+
+@keyframes fixedPawTap {
+  50% { transform: translateY(-12px) rotate(-5deg); }
+}
+
+.final-project-wrap.house-lit .project-piece-house-windowPanel .piece-face {
+  fill: #ffe58e;
+  filter: drop-shadow(0 0 10px rgba(255, 218, 91, .9));
+}
+
+.final-project-wrap.house-lit .project-piece-house-door .piece-animation {
+  transform-box: fill-box;
+  transform-origin: 8% 50%;
+  animation: fixedDoorOpen .38s ease both;
+}
+
+@keyframes fixedDoorOpen {
+  to { transform: skewY(-5deg) scaleX(.88); }
+}
+
+.final-project-wrap.rocket-launch .project-piece-rocket-flameLeft .piece-animation,
+.final-project-wrap.rocket-launch .project-piece-rocket-flameMid .piece-animation,
+.final-project-wrap.rocket-launch .project-piece-rocket-flameRight .piece-animation {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  animation: fixedFlamePulse .14s ease-in-out infinite alternate;
+}
+
+@keyframes fixedFlamePulse {
+  to { transform: scaleY(1.14); }
+}
+
+.final-project-wrap.robot-wave .project-piece-robot-rightUpperArm .piece-animation,
+.final-project-wrap.robot-wave .project-piece-robot-rightForearm .piece-animation {
+  transform-box: fill-box;
+  transform-origin: 15% 50%;
+  animation: fixedRobotWave .5s ease-in-out 2;
+}
+
+@keyframes fixedRobotWave {
+  50% { transform: rotate(-13deg) translateY(-6px); }
+}
+
+/* The old selectors animate the outer groups and can override SVG transforms. */
+.final-project-wrap.cat-play .project-piece-cat-tail,
+.final-project-wrap.cat-play .project-piece-cat-frontLeg,
+.final-project-wrap.house-lit .project-piece-house-door,
+.final-project-wrap.robot-wave .project-piece-robot-rightUpperArm,
+.final-project-wrap.robot-wave .project-piece-robot-rightForearm {
+  animation: none !important;
+}
+
+/* Keep the whole score area and every action reachable on phones. */
+@media (max-width: 760px) {
+  .result-scene {
+    min-height: 720px;
+    padding-bottom: calc(142px + env(safe-area-inset-bottom));
+    overflow: hidden;
+  }
+
+  .result-panel {
+    z-index: 5;
+  }
+
+  .final-project-wrap {
+    width: var(--result-width-mobile, 100%);
+    bottom: var(--result-bottom-mobile, 190px);
+  }
+
+  .score-breakdown {
+    left: 10px;
+    right: 10px;
+    bottom: 106px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    z-index: 6;
+  }
+
+  .result-actions {
+    left: 10px;
+    right: 10px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    width: auto;
+    transform: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    z-index: 7;
+  }
+
+  .result-actions .button {
+    width: 100%;
+    min-height: 48px;
+  }
+}
+
+@media (max-width: 460px) {
+  .result-scene {
+    min-height: 700px;
+  }
+
+  .final-project-wrap {
+    width: var(--result-width-mobile, 100%);
+    bottom: var(--result-bottom-mobile, 190px);
+  }
+}
+
+/* Slightly improve small previews and shelf cards for the new silhouettes. */
+.level-art .project-svg {
+  width: 96%;
+  height: 90%;
+  bottom: 8px;
+}
+
+.shelf-slot .project-svg {
+  width: 100%;
+  height: 112px;
+}

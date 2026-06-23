@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#d8b07c" />
+  <title>Karton Atölye</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23d39a5f'/%3E%3Cpath d='M13 39h38l-4-12-9-6H25l-8 8z' fill='%23f2c483' stroke='%237a4b2b' stroke-width='4'/%3E%3Ccircle cx='23' cy='43' r='7' fill='%2334312e'/%3E%3Ccircle cx='43' cy='43' r='7' fill='%2334312e'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/game.css" />
+  <link rel="stylesheet" href="css/drawing-fixes.css" />
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <section class="screen intro-screen active" id="introScreen" aria-labelledby="introTitle">
+    <div class="intro-box" id="introBox">
+      <div class="intro-lid intro-lid-top"></div>
+      <div class="intro-lid intro-lid-bottom"></div>
+      <div class="intro-stamp">
+        <span class="intro-kicker">Yaratıcı oyun kutusu</span>
+        <h1 id="introTitle">KARTON<br>ATÖLYE</h1>
+        <p>Kes · Yapıştır · Kur · Oyna</p>
+      </div>
+      <button class="tape-pull" id="tapePull" type="button" aria-label="Kutunun bandını çek">
+        <span class="tape-line"></span>
+        <span class="tape-handle">ÇEK →</span>
+      </button>
+      <p class="intro-hint">Bandı çekerek kutuyu aç</p>
+    </div>
+  </section>
+
+  <main class="app" id="app" hidden>
+    <header class="topbar">
+      <button class="brand" id="homeButton" type="button" aria-label="Ana ekrana dön">
+        <span class="brand-box" aria-hidden="true">▱</span>
+        <span>
+          <strong>Karton Atölye</strong>
+          <small id="brandSubtitle">Küçük fikirlerden büyük şeyler</small>
+        </span>
+      </button>
+      <div class="top-actions">
+        <button class="icon-button" id="soundButton" type="button" aria-label="Sesi aç veya kapat">◕</button>
+        <button class="icon-button" id="settingsButton" type="button" aria-label="Ayarları aç">⚙</button>
+      </div>
+    </header>
+
+    <section class="page active" id="welcomePage">
+      <article class="paper-card welcome-card">
+        <span class="tape tape-a"></span>
+        <span class="tape tape-b"></span>
+        <div class="welcome-robot">
+          <div class="robot-shell">
+            <div class="robot-screen"><span id="welcomeFace">(•‿•)</span></div>
+          </div>
+        </div>
+        <div class="welcome-copy">
+          <span class="eyebrow">İlk kurulum</span>
+          <h2>Atölyeyi kime hazırlayalım?</h2>
+          <p>Bu bilgiler yalnızca bu tarayıcıda saklanır. İstersen daha sonra değiştirebilirsin.</p>
+        </div>
+        <form id="welcomeForm" class="form-stack">
+          <label>
+            <span>Senin adın</span>
+            <input id="playerNameInput" maxlength="20" placeholder="Örnek: Elif" autocomplete="name" />
+          </label>
+          <label>
+            <span>Yardımcı robotun adı</span>
+            <input id="robotNameInput" maxlength="20" value="Pico" placeholder="Pico" />
+          </label>
+          <fieldset class="theme-fieldset">
+            <legend>Düğme rengi</legend>
+            <div class="theme-picker" id="themePicker">
+              <button type="button" class="theme-dot selected" data-theme="blue" aria-label="Mavi tema"></button>
+              <button type="button" class="theme-dot" data-theme="green" aria-label="Yeşil tema"></button>
+              <button type="button" class="theme-dot" data-theme="orange" aria-label="Turuncu tema"></button>
+              <button type="button" class="theme-dot" data-theme="purple" aria-label="Mor tema"></button>
+            </div>
+          </fieldset>
+          <div class="form-actions">
+            <button class="button secondary" id="skipNameButton" type="button">Daha sonra sor</button>
+            <button class="button primary" type="submit">Atölyeyi aç</button>
+          </div>
+        </form>
+      </article>
+    </section>
+
+    <section class="page" id="homePage">
+      <div class="hero-grid">
+        <article class="hero-panel workshop-hero">
+          <div>
+            <span class="eyebrow">Bugünün masası</span>
+            <h2 id="homeGreeting">Hazırsan başlayalım.</h2>
+            <p>Bir proje seç. Kartonları kes, parçaları birleştir ve ortaya çıkan oyuncakla oyna.</p>
+          </div>
+          <div class="robot-comment" id="homeRobotComment">
+            <div class="mini-robot"><span id="homeFace">(•‿•)</span></div>
+            <p id="homeRobotText">Ben çizgileri hazırladım. Sen mümkünse masayı kesme.</p>
+          </div>
+        </article>
+
+        <article class="shelf-summary" id="shelfSummary">
+          <span class="eyebrow">Karton rafı</span>
+          <strong id="shelfCount">0 / 5</strong>
+          <p>Tamamlanan projeler burada birikir.</p>
+          <button class="text-button" id="openShelfButton" type="button">Rafa bak →</button>
+        </article>
+      </div>
+
+      <section class="section-block">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">Projeler</span>
+            <h2>Bugün ne yapıyoruz?</h2>
+          </div>
+          <p>Projeler sıralı değil. İstediğini seçebilirsin.</p>
+        </div>
+        <div class="level-grid" id="levelGrid"></div>
+      </section>
+    </section>
+
+    <section class="page" id="levelPage">
+      <div class="level-topline">
+        <button class="back-button" id="leaveLevelButton" type="button">← Atölye</button>
+        <div class="phase-strip" id="phaseStrip"></div>
+        <div class="score-pill"><span>Puan</span><strong id="liveScore">100</strong></div>
+      </div>
+
+      <section class="game-stage" id="gameStage">
+        <aside class="robot-guide" id="robotGuide">
+          <div class="guide-device">
+            <div class="guide-screen"><span id="guideFace">(•‿•)</span></div>
+          </div>
+          <div>
+            <span id="guideRobotName">Pico</span>
+            <strong id="guideTitle">Hazırlanıyoruz</strong>
+            <p id="guideText">Kartonları masaya yerleştiriyorum.</p>
+          </div>
+        </aside>
+
+        <article class="stage-card" id="stageCard">
+          <div id="stageContent"></div>
+        </article>
+      </section>
+    </section>
+
+    <section class="page" id="shelfPage">
+      <div class="section-heading shelf-heading">
+        <div>
+          <button class="back-button" data-go-home type="button">← Atölye</button>
+          <span class="eyebrow">Koleksiyon</span>
+          <h2>Karton Rafı</h2>
+        </div>
+        <p>Yaptığın oyuncaklar ve en iyi yıldızların burada tutulur.</p>
+      </div>
+      <div class="collection-room" id="collectionRoom"></div>
+    </section>
+
+    <section class="page" id="settingsPage">
+      <div class="section-heading shelf-heading">
+        <div>
+          <button class="back-button" data-go-home type="button">← Atölye</button>
+          <span class="eyebrow">Ayarlar</span>
+          <h2>Atölye ayarları</h2>
+        </div>
+      </div>
+      <article class="paper-card settings-card">
+        <label>
+          <span>Oyuncunun adı</span>
+          <input id="settingsPlayerName" maxlength="20" />
+        </label>
+        <label>
+          <span>Robotun adı</span>
+          <input id="settingsRobotName" maxlength="20" />
+        </label>
+        <fieldset class="theme-fieldset">
+          <legend>Düğme rengi</legend>
+          <div class="theme-picker" id="settingsThemePicker">
+            <button type="button" class="theme-dot" data-theme="blue" aria-label="Mavi tema"></button>
+            <button type="button" class="theme-dot" data-theme="green" aria-label="Yeşil tema"></button>
+            <button type="button" class="theme-dot" data-theme="orange" aria-label="Turuncu tema"></button>
+            <button type="button" class="theme-dot" data-theme="purple" aria-label="Mor tema"></button>
+          </div>
+        </fieldset>
+        <label class="switch-row">
+          <span><strong>Ses efektleri</strong><small>Kesme, karton ve başarı sesleri</small></span>
+          <input id="settingsSound" type="checkbox" checked />
+        </label>
+        <div class="settings-actions">
+          <button class="button primary" id="saveSettingsButton" type="button">Ayarları kaydet</button>
+          <button class="button danger" id="resetProgressButton" type="button">İlerlemeyi sıfırla</button>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="modal" id="confirmModal" hidden>
+    <div class="modal-card">
+      <span class="eyebrow">Emin misin?</span>
+      <h3 id="confirmTitle">İlerleme sıfırlansın mı?</h3>
+      <p id="confirmText">Yıldızlar ve tamamlanan projeler silinecek.</p>
+      <div class="modal-actions">
+        <button class="button secondary" id="confirmCancel" type="button">Vazgeç</button>
+        <button class="button danger" id="confirmAccept" type="button">Sıfırla</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/level-layouts.js"></script>
+  <script src="js/levels.js"></script>
+  <script src="js/engines.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
